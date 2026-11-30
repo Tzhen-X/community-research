@@ -38,6 +38,20 @@ The most expensive mistakes made by AI coding agents rarely come from syntax err
    - Covers Troubleshooting, Implementation Search, Skill Pre-check (`Adopt` / `Adapt` / `Build`), Upstream PR Pre-check, and Open-Ended Capability Discovery.
    - Prevents rejecting every open-source candidate over bespoke requirements: a custom requirement acts as a hard filter gate only when (a) candidates genuinely differ on it and (b) building it yourself is genuinely expensive.
 
+## How It Compares to Similar Skills & Deep Research
+
+Open-source research tools for AI agents mostly operate on different strategy slices and **compose cleanly** rather than competing head-to-head:
+
+| Layer / Slice | Representative Projects | Primary Focus & Best Fit | Relationship to `community-research` |
+| --- | --- | --- | --- |
+| **Docs & Retrieval Channels** | `upstash/context7`, search MCPs, `gh` CLI | Supply fresh official library docs or raw search results | **Stackable:** `community-research` governs *when* and *how* to verify, riding on these channels |
+| **Social-Signal & Trend Skills** | `mvanhorn/last30days-skill`, `ScrapeCreators/social-media-research-skills` | Track 30-day Reddit/X/YouTube/HN buzz, outlier posts, and comment mining | **Complementary:** Use them for recent social pulse & content trends; use this repo to stop coding agents from guessing external technical facts |
+| **Long-Form Deep Research** | `Weizhena/Deep-Research-skills`, `199-biotechnologies/claude-deep-research-skill`, `wshuyi/deep-research`, `bytedance/deer-flow` | Explicitly invoked multi-phase / multi-subagent pipelines producing comprehensive cited reports (minutes to tens of minutes) | **Complementary:** Invoke Deep Research when you want a standalone long report; keep this repo on by default for fast 30–60s falsification probes during daily coding |
+| **Academic & ML Research Suites** | `Orchestra-Research/AI-Research-SKILLs`, `KalarisLabs/research-agent-skills` | Domain suites for literature reviews, scientific experiments, and ML workflows | **Different domain:** Serves academic/ML pipelines, whereas this repo serves general software-engineering verification & upstream debugging |
+| **Always-On Verification Guardrail (This Repo)** | `Tzhen-X/community-research` | Default-on verification (6 objective exemptions) + 30–60s falsification probe + unified upstream-first debug & five-mode engineering research | **Everyday baseline** for coding agents with zero extra runtime dependencies |
+
+For a full project-by-project breakdown, explicit "When NOT to use" guidance, and recommended combinations, see **[Positioning & Ecosystem Comparison (docs/comparison.en.md)](docs/comparison.en.md)** ([简体中文版](docs/comparison.md)).
+
 ## Installation
 
 ### Via `skills` CLI (Recommended)
@@ -72,6 +86,9 @@ cp -R community-research/skills/community-research ~/.agents/skills/
 ├── README.md
 ├── README.en.md
 ├── CHANGELOG.md
+├── docs/
+│   ├── comparison.md                  # Positioning & ecosystem comparison (Simplified Chinese)
+│   └── comparison.en.md               # Positioning & ecosystem comparison (English; kept out of skill context)
 ├── scripts/
 │   ├── validate_skill.py              # Zero-dependency skill & hygiene validator
 │   └── test_validate_skill.py         # Unit tests for the validator

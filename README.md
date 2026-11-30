@@ -36,6 +36,20 @@
    - 覆盖问题排查、需求实现、Skill 先行检索（Adopt / Adapt / Build）、上游贡献预检、能力启发发现五种场景。
    - 提出“独有需求双关筛选门”：只有同时满足“社区真分出差异”与“己方自补真的贵”，才配当筛选门；其余降级为横向对比或发现词，避免把所有开源候选一刀切否决。
 
+## 与同类工具和 Deep Research 的定位区别
+
+市面上与“外部调研/网络搜索”相关的开源项目很多，它们大多处在不同策略切面，适合**组合使用**而非互相替代：
+
+| 类型 | 代表开源项目 | 核心切面与适用场景 | 与本项目的关系 |
+| --- | --- | --- | --- |
+| **文档/检索通道层** | `upstash/context7`、搜索 MCP、`gh` CLI | 提供最新官方文档或搜索接口（数据入口） | **上下游配合**：`community-research` 负责触发时机与核实规则，调用它们获取一手原文 |
+| **社媒热点/舆情层** | `mvanhorn/last30days-skill`、`ScrapeCreators/social-media-research-skills` | 扫描近 30 天 Reddit/X/YouTube/HN 讨论热度、爆款帖与评论风向 | **互补**：看社媒趋势和选题用它们；写代码防盲猜 API/版本/排障用本项目 |
+| **长篇 Deep Research 层** | `Weizhena/Deep-Research-skills`、`199-biotechnologies/claude-deep-research-skill`、`wshuyi/deep-research`、`bytedance/deer-flow` | 显式触发、多阶段/多子代理并行，产出带完整引文的长篇深度报告（通常数分钟至数十分钟） | **互补**：需要写专题长报告时用 Deep Research；日常编码每次外部核实只需 30–60 秒轻探针 + 反方证伪，用本项目不拖慢节奏 |
+| **垂直学术/科研套件** | `Orchestra-Research/AI-Research-SKILLs`、`KalarisLabs/research-agent-skills` | 面向论文综述、实验设计与 AI/ML 训推的垂直科研技能库 | **领域不同**：前者服务学术与 ML 科研，本项目服务通用软件工程核实与上游排障 |
+| **编码默认核实护栏（本项目）** | `Tzhen-X/community-research` | 默认触发（6 条客观豁免）+ 30–60 秒反方轻探针 + 上游优先排障与五模式工程深研合一 | 作为 Coding Agent 的**常驻核实底座**，零额外运行时依赖 |
+
+更详细的分项对比、“什么时候不该用本项目”以及推荐组合方式，见 **[定位与生态对比（docs/comparison.md）](docs/comparison.md)**（[English version](docs/comparison.en.md)）。
+
 ## 安装方式
 
 ### 方式一：使用 `skills` CLI（推荐）
@@ -77,6 +91,9 @@ cp -R community-research/skills/community-research ~/.agents/skills/
 ├── README.md
 ├── README.en.md
 ├── CHANGELOG.md
+├── docs/
+│   ├── comparison.md                  # 定位与生态对比（简体中文，不进入技能上下文）
+│   └── comparison.en.md               # Positioning & ecosystem comparison (English)
 ├── scripts/
 │   ├── validate_skill.py              # 零依赖结构、链接与可移植性校验脚本
 │   └── test_validate_skill.py         # 校验脚本单元测试
